@@ -1,0 +1,23 @@
+/* Global styles */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #1e1f22;
+  color: #e6e6e6;
+}
+
+/* uPlot theme tweaks cho dark background */
+.uplot {
+  font-family: inherit;
+
+  .u-legend {
+    color: #c8c8c8;
+  }
+  .u-wrap {
+    background: transparent;
+  }
+  .u-title {
+    color: #e6e6e6;
+  }
+}

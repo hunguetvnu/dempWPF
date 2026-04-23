@@ -1,0 +1,24 @@
+<Application x:Class="DemoWpf.Shell.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Dark-ish minimal theme — chart thôi, không cần phức tạp -->
+            <SolidColorBrush x:Key="BgBrush"   Color="#1E1F22"/>
+            <SolidColorBrush x:Key="FgBrush"   Color="#E6E6E6"/>
+            <SolidColorBrush x:Key="AccBrush"  Color="#4F9DDE"/>
+            <SolidColorBrush x:Key="MutedBrush" Color="#7F7F7F"/>
+
+            <Style TargetType="Button">
+                <Setter Property="Background" Value="{StaticResource AccBrush}"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Padding" Value="14,6"/>
+                <Setter Property="Margin" Value="4,0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

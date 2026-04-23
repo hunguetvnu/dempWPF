@@ -1,0 +1,74 @@
+# ─────────────────────────────────────────────────────────────
+# 019_Demo_WPF — .gitignore
+# ─────────────────────────────────────────────────────────────
+
+# .NET build output
+bin/
+obj/
+dist/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+artifacts/
+TestResults/
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+project.assets.json
+
+# Rider / Resharper
+.idea/
+_ReSharper*/
+*.ReSharper
+*.DotSettings.user
+
+# VS Code
+.vscode/
+
+# Angular / Node
+node_modules/
+web/demo-chart/.angular/
+web/demo-chart/dist/
+web/demo-chart/.nx/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env.local
+.env.*.local
+
+# WebView2 copied assets (generated from Angular build)
+src/DemoWpf.Shell/wwwroot/
+
+# FlatBuffers generated code (regenerated via tools/flatc)
+# NOTE: KEEP these files in git — generated but stable
+#   src/DemoWpf.Core/FlatBuffers/*.cs
+#   web/demo-chart/src/app/flatbuffers/*.ts
+
+# Agents store — commit state + prompt + scripts, ignore ephemeral
+agents/*/memory/
+agents/*/output/
+agents/*/logs/
+agents/*/tmux-*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Brief PDF — giữ trong repo
+# (Technical Assessment_ Hybrid WPF-Angular Application - DU16.pdf)
+
+# Local flatc binary (Linux-only, cài qua apt/choco/brew trên máy dev)
+tools/
+

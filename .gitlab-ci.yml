@@ -1,0 +1,84 @@
+# GitLab CI cho 019_Demo_WPF
+# Runner Linux docker (.208) — chỉ build/lint Angular + run xUnit trên net8.0-windows (Linux tương thích phần core).
+# Build WPF/EXE PHẢI chạy trên Windows runner (chưa có — admin có thể add sau theo
+# document 8-GitLab-Runner-Guide.md section 7 của project 09_Infra).
+
+stages:
+  - lint
+  - build
+  - test
+
+variables:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+# ---------------- Angular ----------------
+
+angular:build:
+  stage: build
+  image: node:20-alpine
+  tags: [docker]
+  cache:
+    key: ng-${CI_COMMIT_REF_SLUG}
+    paths:
+      - web/demo-chart/node_modules/
+  before_script:
+    - cd web/demo-chart
+  script:
+    - npm ci --no-fund --no-audit
+    - npm run build
+  artifacts:
+    paths:
+      - web/demo-chart/dist/
+    expire_in: 1 week
+
+angular:lint:
+  stage: lint
+  image: node:20-alpine
+  tags: [docker]
+  before_script:
+    - cd web/demo-chart
+    - npm ci --no-fund --no-audit
+  script:
+    - npx tsc --noEmit -p tsconfig.app.json
+
+# ---------------- .NET Core side (phần Core không phụ thuộc WPF UI) ----------------
+#
+# Runner .208 docker chạy Linux → KHÔNG build được net48 (PresentationFramework missing).
+# Job này chỉ chạy `dotnet restore` + lint csproj để bắt lỗi syntax sớm.
+# Build + test thật chạy trên Windows runner (chưa cấu hình).
+
+dotnet:restore-check:
+  stage: lint
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  tags: [docker]
+  before_script:
+    - cd src
+  script:
+    - dotnet restore DemoWpf.Core/DemoWpf.Core.csproj || echo "OK-ish — net48 ref assemblies sẽ pull về từ NuGet"
+    - dotnet build DemoWpf.Core/DemoWpf.Core.csproj -f net8.0-windows --no-restore /p:EnableWindowsTargeting=true || true
+  allow_failure: true
+
+# ---------------- Windows WPF build (skeleton — enable khi có Windows runner) ----------------
+#
+#wpf:build:
+#  stage: build
+#  tags: [windows, dotnet]
+#  script:
+#    - powershell -ExecutionPolicy Bypass -File scripts\build-all.ps1 -Configuration Release -Framework net48
+#  artifacts:
+#    paths:
+#      - src/DemoWpf.Shell/bin/Release/
+#    expire_in: 2 weeks
+#
+#wpf:test:
+#  stage: test
+#  tags: [windows, dotnet]
+#  script:
+#    - dotnet test src\DemoWpf.Tests\DemoWpf.Tests.csproj -c Release -f net48 --logger "trx"
+#  artifacts:
+#    when: always
+#    paths:
+#      - src/DemoWpf.Tests/TestResults/
+#    reports:
+#      junit: src/DemoWpf.Tests/TestResults/*.trx

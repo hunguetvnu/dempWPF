@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>DemoWpf.Core</RootNamespace>
+    <AssemblyName>DemoWpf.Core</AssemblyName>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+    <!-- FlatBuffers runtime (C#) — 23.5.26 là version mới nhất còn ship netstandard2.0 + net46 TFM, net48 compat. 24.x drop .NET Framework. -->
+    <PackageReference Include="Google.FlatBuffers" Version="23.5.26" />
+  </ItemGroup>
+
+  <!-- net48 cần System.Memory để dùng Span<T> — runtime này không có sẵn -->
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net48' ">
+    <PackageReference Include="System.Memory" Version="4.5.5" />
+    <PackageReference Include="System.Buffers" Version="4.5.1" />
+    <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.5.4" />
+  </ItemGroup>
+
+</Project>

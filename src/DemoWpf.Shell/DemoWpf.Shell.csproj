@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <!-- x64 rõ ràng: tránh WebView2Loader.dll arch mismatch (AnyCPU default copy x86 → BadImageFormatException 0x8007000B khi process 64-bit) -->
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <RootNamespace>DemoWpf.Shell</RootNamespace>
+    <AssemblyName>DemoWpf.Shell</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon Condition="Exists('Assets\app.ico')">Assets\app.ico</ApplicationIcon>
+    <StartupObject>DemoWpf.Shell.App</StartupObject>
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DemoWpf.Core\DemoWpf.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2535.41" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- Copy wwwroot (Angular dist) vào output, giữ structure -->
+  <ItemGroup>
+    <None Include="wwwroot\**\*.*" Condition="Exists('wwwroot')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>wwwroot\%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
+    </None>
+  </ItemGroup>
+
+  <!-- ApplicationIcon placeholder — app.ico sẽ tạo sau -->
+  <ItemGroup>
+    <None Remove="Assets\app.ico" Condition="!Exists('Assets\app.ico')" />
+  </ItemGroup>
+
+</Project>

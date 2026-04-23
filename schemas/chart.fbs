@@ -1,0 +1,30 @@
+// FlatBuffers schema cho bridge WPF <-> Angular
+// Version: 1
+// Sinh code:
+//   flatc --csharp --gen-mutable -o src/DemoWpf.Core/FlatBuffers schemas/chart.fbs
+//   flatc --ts              -o web/demo-chart/src/app/flatbuffers schemas/chart.fbs
+
+namespace DemoWpf.Schema;
+
+/// 1 điểm (x,y). Dùng struct (fixed-size) để đọc zero-copy qua vector.
+struct Point {
+  x:double;
+  y:double;
+}
+
+/// 1 series (tên + mảng điểm).
+table Series {
+  name:string;
+  points:[Point];
+}
+
+/// Thông điệp tổng — chứa nhiều series.
+table ChartMessage {
+  series:[Series];
+  generated_at_unix_ms:long = 0;
+  // Metadata tuỳ chọn cho client biết downsample đã làm hay chưa
+  downsampled:bool = false;
+}
+
+root_type ChartMessage;
+file_identifier "CHRT";

@@ -1,0 +1,23 @@
+<Project>
+  <!-- Shared settings cho toàn solution -->
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>portable</DebugType>
+    <Deterministic>true</Deterministic>
+
+    <!--
+      Version targets — PM chốt:
+      net48            : deliverable chính (.NET Framework 4.8)
+      net8.0-windows   : để dev/test trên Linux và chạy nhanh trên Windows modern
+      TRƯỚC KHI DELIVER: xoá net8.0-windows khỏi TargetFrameworks, giữ net48 only.
+    -->
+  </PropertyGroup>
+
+  <!-- Cho phép restore net48 trên Linux/macOS (không có Framework reference assemblies) -->
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net48' ">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
+  </ItemGroup>
+</Project>

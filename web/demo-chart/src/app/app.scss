@@ -1,0 +1,28 @@
+:host { display: block; height: 100vh; }
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1e1f22;
+  color: #e6e6e6;
+  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+.titlebar {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 14px;
+  background: #2b2c30;
+  border-bottom: 1px solid #3a3b3f;
+
+  .title    { font-weight: 600; }
+  .subtitle { font-size: 12px; color: #9a9a9a; }
+}
+
+app-line-chart {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: block;
+}
